@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Divine Store - Complete Online Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: '#FF9933',
+                        golden: '#FFD700',
+                        maroon: '#800000',
+                        temple: '#8B4513'
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Devanagari:wght@400;500;600;700&display=swap');
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #FF9933 0%, #FFD700 50%, #FF9933 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f8f8 100%);
+        }
+        
+        .category-icon {
+            background: linear-gradient(135deg, #FF9933, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .star-rating {
+            color: #FFD700;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+    <!-- Dark Mode Support -->
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-64 h-full bg-white dark:bg-gray-800 shadow-lg z-50">
+        <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center justify-between">
+                <span class="text-xl font-bold text-gray-800 dark:text-white">Menu</span>
+                <button id="close-mobile-menu" class="text-gray-600 dark:text-gray-400">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <nav class="p-4">
+            <a href="#home" class="block py-3 text-gray-800 dark:text-white border-b border-gray-200 dark:border-gray-700">Home</a>
+            <a href="#products" class="block py-3 text-gray-800 dark:text-white border-b border-gray-200 dark:border-gray-700">Products</a>
+            <a href="#reviews" class="block py-3 text-gray-800 dark:text-white border-b border-gray-200 dark:border-gray-700">Reviews</a>
+            <a href="#blog" class="block py-3 text-gray-800 dark:text-white border-b border-gray-200 dark:border-gray-700">Festival Blog</a>
+            <a href="#about" class="block py-3 text-gray-800 dark:text-white border-b border-gray-200 dark:border-gray-700">About</a>
+            <a href="#contact" class="block py-3 text-gray-800 dark:text-white">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Header -->
+    <header class="gradient-bg shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="text-4xl animate-pulse-slow">🕉️</div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Global Divene Store</h1>
+                        <p class="text-sm text-orange-100">Divine Brass Idols & Festival Items</p>
+                    </div>
+                </div>
+                
+                <nav class="hidden lg:flex space-x-6">
+                    <a href="#home" class="text-white hover:text-orange-200 transition-colors">Home</a>
+                    <a href="#products" class="text-white hover:text-orange-200 transition-colors">Products</a>
+                    <a href="#reviews" class="text-white hover:text-orange-200 transition-colors">Reviews</a>
+                    <a href="#blog" class="text-white hover:text-orange-200 transition-colors">Festival Blog</a>
+                    <a href="#about" class="text-white hover:text-orange-200 transition-colors">About</a>
+                    <a href="#contact" class="text-white hover:text-orange-200 transition-colors">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="search-btn" class="text-white hover:text-orange-200">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <button id="cart-btn" class="text-white hover:text-orange-200 relative">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="cart-badge">0</span>
+                    </button>
+                    <button class="lg:hidden text-white" id="mobile-menu-btn">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="modal">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-white">Search Products</h3>
+                <button id="close-search" class="text-gray-600 dark:text-gray-400">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <input type="text" id="search-input" placeholder="Search for brass idols, dresses..." class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white text-base focus:outline-none focus:border-saffron">
+            <div id="search-results" class="mt-4 max-h-60 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-lg w-full mx-4 max-h-[80vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-white">Shopping Cart</h3>
+                <button id="close-cart" class="text-gray-600 dark:text-gray-400">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="cart-items" class="space-y-4 mb-6">
+                <!-- Cart items will be dynamically added here -->
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-600 pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold text-gray-800 dark:text-white">Total:</span>
+                    <span id="cart-total" class="text-2xl font-bold text-saffron">₹0</span>
+                </div>
+                <button id="checkout-btn" class="w-full bg-saffron text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 id="product-modal-title" class="text-2xl font-bold text-gray-800 dark:text-white"></h3>
+                <button id="close-product" class="text-gray-600 dark:text-gray-400">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="product-modal-content">
+                <!-- Product details will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-r from-orange-50 to-yellow-50 dark:from-gray-800 dark:to-gray-700 py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h2 class="text-5xl font-bold text-gray-800 dark:text-white mb-6">
+                    Divine Collection of <span class="text-saffron">Brass Idols</span>
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
+                    पवित्र पीतल की मूर्तियां, देव वस्त्र और त्योहारी सामान का विशेष संग्रह
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-saffron hover:bg-orange-600 text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors shadow-lg">
+                        Shop Now <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <button class="border-2 border-saffron text-saffron hover:bg-saffron hover:text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors">
+                        View Catalog
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-saffron">500+</div>
+                        <div class="text-gray-600 dark:text-gray-300">Products</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-saffron">1000+</div>
+                        <div class="text-gray-600 dark:text-gray-300">Happy Customers</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-saffron">50+</div>
+                        <div class="text-gray-600 dark:text-gray-300">Cities</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-saffron">5★</div>
+                        <div class="text-gray-600 dark:text-gray-300">Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center text-gray-800 dark:text-white mb-12">
+                Product Categories
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Brass Idols -->
+                <div class="text-center card-hover cursor-pointer p-8 rounded-2xl bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-gray-700 dark:to-gray-600" onclick="filterProducts('brass-idols')">
+                    <div class="text-6xl category-icon mb-4 animate-float">🏛️</div>
+                    <h4 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Brass God Idols</h4>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        हस्तनिर्मित पीतल की मूर्तियां - गणेश, शिव, कृष्ण, दुर्गा और अन्य देवी-देवता
+                    </p>
+                    <button class="bg-saffron text-white px-6 py-2 rounded-full hover:bg-orange-600 transition-colors">
+                        View Collection
+                    </button>
+                </div>
+                
+                <!-- God Dresses -->
+                <div class="text-center card-hover cursor-pointer p-8 rounded-2xl bg-gradient-to-br from-red-50 to-pink-50 dark:from-gray-700 dark:to-gray-600" onclick="filterProducts('god-dresses')">
+                    <div class="text-6xl category-icon mb-4 animate-float">👘</div>
+                    <h4 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">God Dresses</h4>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        भगवान के लिए सुंदर वस्त्र, जरी का काम, रेशमी कपड़े और अलंकरण
+                    </p>
+                    <button class="bg-maroon text-white px-6 py-2 rounded-full hover:bg-red-800 transition-colors">
+                        View Collection
+                    </button>
+                </div>
+                
+                <!-- Festival Items -->
+                <div class="text-center card-hover cursor-pointer p-8 rounded-2xl bg-gradient-to-br from-green-50 to-emerald-50 dark:from-gray-700 dark:to-gray-600" onclick="filterProducts('festival-items')">
+                    <div class="text-6xl category-icon mb-4 animate-float">🪔</div>
+                    <h4 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Festival Items</h4>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        दीए, कलश, पूजा थाली, आरती सामान और त्योहारी सजावट
+                    </p>
+                    <button class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition-colors">
+                        View Collection
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-16 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-12">
+                <h3 class="text-4xl font-bold text-gray-800 dark:text-white">
+                    Featured Products
+                </h3>
+                <div class="flex space-x-4">
+                    <button onclick="filterProducts('all')" class="filter-btn bg-saffron text-white px-4 py-2 rounded-full">All</button>
+                    <button onclick="filterProducts('brass-idols')" class="filter-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full">Brass Idols</button>
+                    <button onclick="filterProducts('god-dresses')" class="filter-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full">Dresses</button>
+                    <button onclick="filterProducts('festival-items')" class="filter-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full">Festival</button>
+                </div>
+            </div>
+            
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews" class="py-16 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center text-gray-800 dark:text-white mb-12">
+                Customer Reviews
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-gray-700 dark:to-gray-600 p-8 rounded-2xl card-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNGRjk5MzMiLz4KPGC0ZXh0IHg9IjIwIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QTwvdGV4dD4KPC9zdmc+" alt="Customer" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h5 class="font-bold text-gray-800 dark:text-white">अमित शर्मा</h5>
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        "बहुत ही सुंदर गणेश जी की मूर्ति मिली। Quality excellent है और packaging भी बहुत अच्छी थी। Highly recommended!"
+                    </p>
+                    <div class="text-sm text-gray-500 dark:text-gray-400 mt-4">2 days ago</div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-red-50 to-pink-50 dark:from-gray-700 dark:to-gray-600 p-8 rounded-2xl card-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM4MDAwMDAiLz4KPGC0ZXh0IHg9IjIwIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UDwvdGV4dD4KPC9zdmc+" alt="Customer" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h5 class="font-bold text-gray-800 dark:text-white">प्रिया गुप्ता</h5>
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        "कृष्ण जी के लिए dress बहुत beautiful है। Material और work दोनों ही top quality है। Fast delivery भी मिली।"
+                    </p>
+                    <div class="text-sm text-gray-500 dark:text-gray-400 mt-4">1 week ago</div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-gray-700 dark:to-gray-600 p-8 rounded-2xl card-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiMwNTk2NjkiLz4KPGC0ZXh0IHg9IjIwIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD4KPC9zdmc+" alt="Customer" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h5 class="font-bold text-gray-800 dark:text-white">राज पटेल</h5>
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        "Diwali के लिए जो diye set लिया था, वो बहुत ही gorgeous था। सभी relatives ने तारीफ की। Thank you Global Divine Store !"
+                    </p>
+                    <div class="text-sm text-gray-500 dark:text-gray-400 mt-4">2 weeks ago</div>
+                </div>
+            </div>
+            
+            <!-- Review Form -->
+            <div class="mt-12 bg-gradient-to-r from-orange-50 to-yellow-50 dark:from-gray-700 dark:to-gray-600 p-8 rounded-2xl">
+                <h4 class="text-2xl font-bold text-gray-800 dark:text-white mb-6 text-center">Share Your Experience</h4>
+                <form class="max-w-2xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <input type="text" placeholder="Your Name" class="px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white text-base focus:outline-none focus:border-saffron">
+                        <select class="px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white text-base focus:outline-none focus:border-saffron">
+                            <option>Rating</option>
+                            <option value="5">★★★★★ (5 stars)</option>
+                            <option value="4">★★★★☆ (4 stars)</option>
+                            <option value="3">★★★☆☆ (3 stars)</option>
+                            <option value="2">★★☆☆☆ (2 stars)</option>
+                            <option value="1">★☆☆☆☆ (1 star)</option>
+                        </select>
+                    </div>
+                    <textarea placeholder="Write your review..." rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white text-base focus:outline-none focus:border-saffron mb-4"></textarea>
+                    <button type="submit" class="w-full bg-saffron text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Festival Blog Section -->
+    <section id="blog" class="py-16 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center text-gray-800 dark:text-white mb-12">
+                Festival Blog & Updates
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-saffron to-golden flex items-center justify-center">
+                        <div class="text-6xl text-white">🎉</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-saffron mb-2">Festival Guide</div>
+                        <h4 class="text-xl font-bold text-gray-800 dark:text-white mb-3">Diwali 2024 - Complete Celebration Guide</h4>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            इस दिवाली को बनाएं special हमारे brass diyas और decoration items के साथ। Complete guide और shopping tips।
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Oct 25, 2024</span>
+                            <button class="text-saffron hover:text-orange-600 font-semibold">Read More →</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-maroon to-red-600 flex items-center justify-center">
+                        <div class="text-6xl text-white">🙏</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-saffron mb-2">Puja Tips</div>
+                        <h4 class="text-xl font-bold text-gray-800 dark:text-white mb-3">Brass Idol Care & Maintenance</h4>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            अपनी brass मूर्तियों की care कैसे करें। Cleaning tips और maintenance guide।
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Oct 20, 2024</span>
+                            <button class="text-saffron hover:text-orange-600 font-semibold">Read More →</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
+                        <div class="text-6xl text-white">🎊</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-saffron mb-2">New Arrivals</div>
+                        <h4 class="text-xl font-bold text-gray-800 dark:text-white mb-3">Navratri Special Collection</h4>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            नवरात्रि के लिए special collection launch हुई है। दुर्गा मां की beautiful मूर्तियां और dresses।
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Oct 15, 2024</span>
+                            <button class="text-saffron hover:text-orange-600 font-semibold">Read More →</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h3 class="text-4xl font-bold text-gray-800 dark:text-white mb-8">
+                    About श्री गोपाल Religious Store
+                </h3>
+                <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+                    हमारे पास पारंपरिक हस्तकला और आधुनिक डिज़ाइन का सुंदर मिश्रण है। हमारे brass god idols कुशल कारीगरों द्वारा तैयार किए गए हैं और प्रत्येक piece में divine energy और positive vibes हैं।
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <div class="text-center">
+                        <div class="text-4xl text-saffron mb-4">✨</div>
+                        <h4 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Quality Assurance</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Pure brass और high-quality materials</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl text-saffron mb-4">🚚</div>
+                        <h4 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Fast Delivery</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Secure packaging और quick delivery</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl text-saffron mb-4">🙏</div>
+                        <h4 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Blessed Items</h4>
+                        <p class="text-gray-600 dark:text-gray-300">सभी items temple में blessed हैं</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 gradient-bg">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-4xl font-bold text-center text-white mb-12">
+                    Contact Us
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                        <h4 class="text-2xl font-bold text-white mb-6">Get in Touch</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-phone text-white text-xl"></i>
+                                <span class="text-white">+91 98765 43210</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-envelope text-white text-xl"></i>
+                                <span class="text-white">Globaldivinestore.com</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                                <span class="text-white">Shop No. 123, Religious Market, Mathura</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-clock text-white text-xl"></i>
+                                <span class="text-white">Mon-Sat: 9AM-8PM, Sun: 10AM-6PM</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                        <h4 class="text-2xl font-bold text-white mb-6">Send Message</h4>
+                        <form class="space-y-4">
+                            <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-white text-base">
+                            <input type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-white text-base">
+                            <textarea placeholder="Your Message" rows="4" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:border-white text-base"></textarea>
+                            <button type="submit" class="w-full bg-white text-saffron py-3 rounded-lg font-semibold hover:bg-orange-50 transition-colors">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h5 class="text-xl font-bold mb-4">Global Divine Store</h5>
+                    <p class="text-gray-400 mb-4">Divine brass idols और festival items का trusted source</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-2xl text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-2xl text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-2xl text-gray-400 hover:text-white"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="text-2xl text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-lg font-semibold mb-4">Quick Links</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Brass Idols</a></li>
+                        <li><a href="#" class="hover:text-white">God Dresses</a></li>
+                        <li><a href="#" class="hover:text-white">Festival Items</a></li>
+                        <li><a href="#" class="hover:text-white">Puja Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-semibold mb-4">Customer Care</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Shipping Info</a></li>
+                        <li><a href="#" class="hover:text-white">Return Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-semibold mb-4">Payment Options</h5>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-gray-700 p-2 rounded text-xs text-center">UPI</div>
+                        <div class="bg-gray-700 p-2 rounded text-xs text-center">Cards</div>
+                        <div class="bg-gray-700 p-2 rounded text-xs text-center">COD</div>
+                        <div class="bg-gray-700 p-2 rounded text-xs text-center">PayTM</div>
+                        <div class="bg-gray-700 p-2 rounded text-xs text-center">GPay</div>
+                        <div class="bg-gray-700 p-2 rounded text-xs text-center">PhonePe</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 Global Divine Store. All rights reserved. | Made with 🙏 for divine devotion</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: "Brass Ganesha Idol",
+                price: 2500,
+                category: "brass-idols",
+                emoji: "🐘",
+                description: "Handcrafted brass Ganesha idol, 6 inches tall with intricate details. Perfect for home temple and office.",
+                features: ["Pure brass", "Handcrafted", "6 inches", "Antique finish"],
+                inStock: true
+            },
+            {
+                id: 2,
+                name: "Shiva Lingam",
+                price: 1800,
+                category: "brass-idols",
+                emoji: "🕉️",
+                description: "Pure brass Shiva Lingam with Yoni base. Sacred symbol for worship and meditation.",
+                features: ["Pure brass", "Traditional design", "With base", "Temple quality"],
+                inStock: true
+            },
+            {
+                id: 3,
+                name: "Krishna Dress Set",
+                price: 1200,
+                category: "god-dresses",
+                emoji: "👘",
+                description: "Beautiful silk dress set for Krishna idol with golden embroidery and matching accessories.",
+                features: ["Silk material", "Golden embroidery", "Complete set", "Multiple sizes"],
+                inStock: true
+            },
+            {
+                id: 4,
+                name: "Brass Diya Set",
+                price: 800,
+                category: "festival-items",
+                emoji: "🪔",
+                description: "Set of 12 traditional brass diyas perfect for Diwali and other festivals.",
+                features: ["Set of 12", "Traditional design", "Premium brass", "Festival ready"],
+                inStock: true
+            },
+            {
+                id: 5,
+                name: "Radha Krishna Pair",
+                price: 4500,
+                category: "brass-idols",
+                emoji: "💑",
+                description: "Beautiful pair of Radha Krishna brass idols with intricate carvings and royal finish.",
+                features: ["Pair set", "Royal finish", "12 inches", "Premium quality"],
+                inStock: true
+            },
+            {
+                id: 6,
+                name: "Durga Maa Dress",
+                price: 1800,
+                category: "god-dresses",
+                emoji: "👗",
+                description: "Elegant red and gold dress for Durga Maa idol with beautiful mirror work and embroidery.",
+                features: ["Red and gold", "Mirror work", "Embroidered", "Festival special"],
+                inStock: true
+            },
+            {
+                id: 7,
+                name: "Puja Thali Set",
+                price: 1500,
+                category: "festival-items",
+                emoji: "🥘",
+                description: "Complete brass puja thali set with all essential items for daily worship.",
+                features: ["Complete set", "All essentials", "Brass quality", "Daily use"],
+                inStock: true
+            },
+            {
+                id: 8,
+                name: "Hanuman Chalisa Frame",
+                price: 600,
+                category: "festival-items",
+                emoji: "🖼️",
+                description: "Beautiful brass frame with Hanuman Chalisa inscription in Devanagari script.",
+                features: ["Brass frame", "Hanuman Chalisa", "Wall hanging", "Religious decor"],
+                inStock: true
+            }
+        ];
+
+        // Cart functionality
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            updateCartCount();
+        });
+
+        // Mobile menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.add('open');
+        });
+
+        document.getElementById('close-mobile-menu').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.remove('open');
+        });
+
+        // Search functionality
+        document.getElementById('search-btn').addEventListener('click', function() {
+            document.getElementById('search-modal').classList.add('active');
+        });
+
+        document.getElementById('close-search').addEventListener('click', function() {
+            document.getElementById('search-modal').classList.remove('active');
+        });
+
+        document.getElementById('search-input').addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            const results = products.filter(product => 
+                product.name.toLowerCase().includes(query) ||
+                product.category.includes(query)
+            );
+            renderSearchResults(results);
+        });
+
+        // Cart functionality
+        document.getElementById('cart-btn').addEventListener('click', function() {
+            document.getElementById('cart-modal').classList.add('active');
+            renderCartItems();
+        });
+
+        document.getElementById('close-cart').addEventListener('click', function() {
+            document.getElementById('cart-modal').classList.remove('active');
+        });
+
+        // Product modal
+        document.getElementById('close-product').addEventListener('click', function() {
+            document.getElementById('product-modal').classList.remove('active');
+        });
+
+        // Checkout
+        document.getElementById('checkout-btn').addEventListener('click', function() {
+            if (cart.length === 0) {
+                showCustomAlert('आपका cart empty है! कुछ products add करें।');
+                return;
+            }
+            showPaymentModal();
+        });
+
+        // Functions
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const filteredProducts = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card rounded-2xl shadow-lg card-hover overflow-hidden dark:bg-gray-800">
+                    <div class="h-64 bg-gradient-to-br from-golden to-saffron flex items-center justify-center cursor-pointer" onclick="showProductDetail(${product.id})">
+                        <div class="text-8xl">${product.emoji}</div>
+                    </div>
+                    <div class="p-6">
+                        <h5 class="text-lg font-bold text-gray-800 dark:text-white mb-2">${product.name}</h5>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">${product.description.substring(0, 60)}...</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-saffron">₹${product.price.toLocaleString()}</span>
+                            <div class="space-x-2">
+                                <button onclick="showProductDetail(${product.id})" class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-2 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button onclick="addToCart(${product.id})" class="bg-saffron text-white px-4 py-2 rounded-full hover:bg-orange-600 transition-colors">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            renderProducts();
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-saffron', 'text-white');
+                btn.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
+            });
+            
+            event.target.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
+            event.target.classList.add('bg-saffron', 'text-white');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCartCount();
+            showCustomAlert('Product cart में add हो गया!');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            renderCartItems();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartCount();
+                    renderCartItems();
+                }
+            }
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500 dark:text-gray-400">आपका cart empty है</p>';
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="text-3xl">${item.emoji}</div>
+                            <div>
+                                <h6 class="font-semibold text-gray-800 dark:text-white">${item.name}</h6>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">₹${item.price.toLocaleString()}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 w-8 h-8 rounded-full">-</button>
+                            <span class="text-gray-800 dark:text-white">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 w-8 h-8 rounded-full">+</button>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 ml-2">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            document.getElementById('cart-total').textContent = '₹' + total.toLocaleString();
+        }
+
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            document.getElementById('product-modal-title').textContent = product.name;
+            document.getElementById('product-modal-content').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="h-64 bg-gradient-to-br from-golden to-saffron flex items-center justify-center rounded-lg">
+                        <div class="text-8xl">${product.emoji}</div>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">${product.description}</p>
+                        <div class="mb-4">
+                            <h5 class="font-semibold text-gray-800 dark:text-white mb-2">Features:</h5>
+                            <ul class="list-disc list-inside text-gray-600 dark:text-gray-300">
+                                ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-3xl font-bold text-saffron">₹${product.price.toLocaleString()}</span>
+                            <span class="text-green-600 dark:text-green-400">${product.inStock ? '✓ In Stock' : '✗ Out of Stock'}</span>
+                        </div>
+                        <div class="space-y-3">
+                            <button onclick="addToCart(${product.id})" class="w-full bg-saffron text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
+                                Add to Cart
+                            </button>
+                            <button class="w-full border-2 border-saffron text-saffron py-3 rounded-lg font-semibold hover:bg-saffron hover:text-white transition-colors">
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('product-modal').classList.add('active');
+        }
+
+        function renderSearchResults(results) {
+            const container = document.getElementById('search-results');
+            if (results.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-center">कोई product नहीं मिला</p>';
+            } else {
+                container.innerHTML = results.map(product => `
+                    <div class="flex items-center space-x-3 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded cursor-pointer" onclick="showProductDetail(${product.id})">
+                        <div class="text-2xl">${product.emoji}</div>
+                        <div>
+                            <div class="font-semibold text-gray-800 dark:text-white">${product.name}</div>
+                            <div class="text-sm text-saffron">₹${product.price.toLocaleString()}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showPaymentModal() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-md w-full mx-4">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl mb-4">💳</div>
+                        <h3 class="text-2xl font-bold text-gray-800 dark:text-white">Payment</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Total Amount: ₹${total.toLocaleString()}</p>
+                    </div>
+                    <div class="space-y-4">
+                        <button onclick="processPayment('upi')" class="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition-colors">
+                            <i class="fas fa-mobile-alt mr-2"></i> Pay with UPI
+                        </button>
+                        <button onclick="processPayment('card')" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors">
+                            <i class="fas fa-credit-card mr-2"></i> Pay with Card
+                        </button>
+                        <button onclick="processPayment('cod')" class="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition-colors">
+                            <i class="fas fa-money-bill mr-2"></i> Cash on Delivery
+                        </button>
+                        <button onclick="this.closest('.modal').remove()" class="w-full bg-gray-300 dark:bg-gray-600 text-gray-700 dark:text-gray-300 py-3 rounded-lg hover:bg-gray-400 dark:hover:bg-gray-500 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function processPayment(method) {
+            // Simulate payment processing
+            showCustomAlert('Payment successful! आपका order place हो गया है।');
+            cart = [];
+            updateCartCount();
+            document.querySelector('.modal').remove();
+            document.getElementById('cart-modal').classList.remove('active');
+        }
+
+        function showCustomAlert(message) {
+            const alert = document.createElement('div');
+            alert.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform';
+            alert.textContent = message;
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                alert.classList.add('translate-x-full');
+                setTimeout(() => alert.remove(), 300);
+            }, 3000);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.remove('open');
+                }
+            });
+        });
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
